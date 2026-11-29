@@ -18,11 +18,10 @@ Implement the following services with minimal set of parameters in a docker-comp
     - Map dbgate's web interface default container port to port `6836` on the host. The interface should now be accessible at [http://localhost:6836](http://localhost:6836)
 
 #### TODO: add here command(s) for running the docker compose stack in a detached mode:
+
 ```bash
-
+docker compose up -d
 ```
-
-#### The expected results of this phase are:
 - a `docker-compose.yml` file in the root of this repository implementing the stack above.
 - the command(s) needed to run the docker compose stack
 
@@ -32,7 +31,7 @@ Follow the instructions in `sql.ipynb` to implement the solutions.
 The notebook should be implemented and possible to run within the docker-compose stack. The database should now have your data.
 
 #### TODO: add here a screenshot of the UI where tables from dbgate of the provided database can be visible along with the browser URL.
-
+![DbGate z obema tabelama](assets/ss.png)
 
 #### The expected results of this phase are:
 - implemented everything required in `sql.ipynb` (and saved run version of the notebook)
@@ -54,7 +53,7 @@ Now implement `predictive/Dockerfile` that specifes a custom container image (ta
 
 #### TODO add here commands for building and running the custom docker container
 ```bash
-
+docker run --rm -v ./data:/app/data loanprediction
 ```
 
 #### The expected results of this phase are:

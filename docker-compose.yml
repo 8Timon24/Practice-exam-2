@@ -1,0 +1,25 @@
+services:
+  jupyter:
+    image: quay.io/jupyter/base-notebook
+    ports:
+      - "8889:8888"
+    volumes:
+      - ./:/home/jovyan/work
+      - dbdata:/home/jovyan/work/db
+    environment:
+      JUPYTER_TOKEN: ulfrids
+
+  dbgui:
+    image: dbgate/dbgate
+    ports:
+      - "6836:3000"
+    volumes:
+      - dbdata:/data
+    environment:
+      CONNECTIONS: sqlitedb
+      LABEL_sqlitedb: Loan DB
+      FILE_sqlitedb: /data/baza.db
+      ENGINE_sqlitedb: sqlite@dbgate-plugin-sqlite
+
+volumes:
+  dbdata:
